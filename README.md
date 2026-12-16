@@ -2,7 +2,7 @@
 
 **Casio Wrist Camera photo transfer for Nintendo 3DS.**
 
-WQVLink3DS uses the Nintendo 3DS infrared port to receive photos from a Casio WQV-1 (module 2220), without an external infrared adapter. Developed by **MoeMoe** ([M7DV2](https://github.com/M7DV2)).
+WQVLink3DS uses the Nintendo 3DS infrared port to receive photos from a Casio WQV-1 (module 2220), without an external infrared adapter.
 
 ![Application icon](assets/icon.png)
 
