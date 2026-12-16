@@ -4,8 +4,6 @@
 
 WQVLink3DS uses the Nintendo 3DS infrared port to receive photos from a Casio WQV-1 (module 2220), without an external infrared adapter.
 
-![Application icon](assets/icon.png)
-
 ## Features
 
 - Receive photos directly from the watch via infrared.
