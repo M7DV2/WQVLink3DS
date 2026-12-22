@@ -19,6 +19,8 @@ WQVLink3DS is a Nintendo 3DS homebrew application that uses the system's built-i
 
 It acts as a bridge between your watch and your computer, eliminating the need for the original Casio PC software or a dedicated infrared adapter.
 
+With built-in wireless photo sharing, the entire process can be completed without removing the SD card or launching another application.
+
 <p align="center">
   <img src="screenshots/main-menu.png" width="320" alt="WQVLink3DS main menu">
 </p>
@@ -53,7 +55,7 @@ It acts as a bridge between your watch and your computer, eliminating the need f
 
 ## Installation
 
-1. Download `WQVLink3DS.3dsx` from the [latest release](https://github.com/M7DV2/WQVLink3DS/releases/latest).
+1. Download the `.3dsx` file from the [latest release](https://github.com/M7DV2/WQVLink3DS/releases/latest).
 2. Copy it to the `/3ds/` directory on your SD card.
 3. Launch WQVLink3DS through the Homebrew Launcher.
 
@@ -82,7 +84,7 @@ Received photographs can be viewed directly on the Nintendo 3DS using the built-
   <img src="screenshots/gallery.png" width="320" alt="Photo gallery">
 </p>
 
-To copy photographs to your computer, access the following directory on your SD card:
+Photographs are stored in the following directory on the SD card:
 
     /3ds/WQVLink3DS/photos/
 
@@ -90,26 +92,50 @@ WQV-1 photographs are saved as lossless PNG files at their original 120 × 120 r
 
 No filters, sharpening, smoothing or artificial enhancements are applied.
 
+## Wireless Photo Sharing
+
+WQVLink3DS includes a built-in FTP server that allows you to retrieve photographs directly from your Nintendo 3DS over Wi-Fi.
+
+No separate FTP application is required on the Nintendo 3DS.
+
+### Connecting from your computer
+
+1. Connect your Nintendo 3DS and computer to the same local network.
+2. Select **Share Photos** from the main menu, or press **X** in the photo gallery.
+3. Open Windows File Explorer on your computer.
+4. Enter the FTP address displayed on your Nintendo 3DS into the address bar.
+5. Copy your photographs to your computer.
+6. Press **B** on the Nintendo 3DS to stop sharing.
+
+The FTP server exposes the photographs folder directly, so there is no need to navigate through the SD card.
+
+### FTP Permissions
+
+Photo sharing is read-only by default.
+
+Remote photo deletion can optionally be enabled through Advanced Settings, allowing you to remove photographs from the Nintendo 3DS after backing them up to your computer.
+
+Uploading, overwriting, renaming and accessing other SD card folders are not permitted.
+
+> [!NOTE]
+> FTP connections are unencrypted. Only use photo sharing on trusted local networks.
+
 ## Advanced Settings
 
-Optional settings are available for diagnostic logging, retaining original captures and adjusting infrared communication parameters.
+Optional settings are available for:
+
+- Diagnostic logging.
+- Retaining original image captures.
+- Adjusting infrared communication parameters.
+- Allowing remote photo deletion through FTP.
 
 <p align="center">
   <img src="screenshots/advanced-settings.png" width="320" alt="Advanced settings">
 </p>
 
-The default settings are recommended for normal use. Diagnostic logging and original capture retention are disabled by default.
+The default settings are recommended for normal use. Diagnostic logging, original capture retention and FTP deletion are disabled by default.
 
-## What's New in v1.2
-
-- Added support for WQV-2, WQV-3 and WQV-10.
-- Dedicated watch model selection menu.
-- Live transfer progress and estimated remaining time.
-- Separate receiving, disconnecting and saving stages.
-- Automatic sequential photo filenames.
-- Improved gallery navigation.
-- Improved storage handling and diagnostic logging.
-- General stability and usability improvements.
+Settings are retained between application launches and can be restored to their defaults.
 
 ## Known Limitations
 
@@ -128,6 +154,7 @@ Feedback from WQV-2, WQV-3 and WQV-10 owners is particularly appreciated.
 ## Credits
 
 - Roger Braunstein — WQV Blink and infrared protocol research.
+- mtheall and the FTPD project — reference for FTP networking behavior.
 - devkitPro and libctru developers.
 - The Nintendo 3DS homebrew community.
 
