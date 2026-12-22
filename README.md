@@ -1,72 +1,140 @@
-# WQVLink3DS
+<h1 align="center">WQVLink3DS</h1>
 
-**Casio Wrist Camera photo transfer for Nintendo 3DS.**
+<p align="center">
+  Transfer photos from your Casio WQV camera watch using your Nintendo 3DS.
+</p>
 
-WQVLink3DS uses the Nintendo 3DS infrared port to receive photos from a Casio WQV-1 (module 2220), without an external infrared adapter.
+<p align="center">
+  <a href="https://github.com/M7DV2/WQVLink3DS/releases/latest">
+    <img src="https://img.shields.io/github/v/release/M7DV2/WQVLink3DS?style=flat-square" alt="Latest release">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License">
+  </a>
+</p>
 
-## Features
+## About
 
-- Receive photos directly from the watch via infrared.
-- Automatically save lossless 120 × 120 grayscale PNGs, preserving the original 16 grayscale levels.
-- Skip photos whose image content is already saved; the watch still sends its collection.
-- Browse downloaded photos in the built-in gallery.
-- Live connection attempts and transfer progress on the upper screen.
-- Touchscreen and physical controls, adjustable receive window (220/700 ms).
-- Optional diagnostic logs and original WQV records; both off by default.
+WQVLink3DS is a Nintendo 3DS homebrew application that uses the system's built-in infrared port to retrieve photographs from Casio WQV camera watches.
+
+It acts as a bridge between your watch and your computer, eliminating the need for the original Casio PC software or a dedicated infrared adapter.
+
+<p align="center">
+  <img src="screenshots/main-menu.png" width="320" alt="WQVLink3DS main menu">
+</p>
+
+## Demonstration
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=Im81GeRCLUA">
+    <img src="https://img.youtube.com/vi/Im81GeRCLUA/hqdefault.jpg" width="420" alt="Video demonstration">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=Im81GeRCLUA">Watch the demonstration on YouTube</a>
+</p>
 
 ## Compatibility
 
-Tested by the developer with a WQV-1 and a homebrew-enabled Nintendo 3DS. Other watch models and console variants are not confirmed. A working Homebrew Launcher and a writable SD card are required. This release is 3DSX only; native CIA support is not available.
+| Watch Model | Image Type | Status |
+| :--- | :--- | :--- |
+| Casio WQV-1 | Grayscale | Tested |
+| Casio WQV-2 | Grayscale | Untested |
+| Casio WQV-3 | Color | Untested |
+| Casio WQV-10 | Color | Untested |
 
-## Install
+> [!IMPORTANT]
+> Only the WQV-1 has been tested on actual hardware. Support for the WQV-2, WQV-3 and WQV-10 has been implemented but remains unverified.
 
-1. Download `WQVLink3DS.3dsx` from [Releases](https://github.com/M7DV2/WQVLink3DS/releases).
-2. Put it at `/3ds/WQVLink3DS/WQVLink3DS.3dsx` on your SD card (create the folder if necessary).
-3. Open WQVLink3DS from the Homebrew Launcher.
+<p align="center">
+  <img src="screenshots/watch-models.png" width="320" alt="Watch model selection">
+</p>
 
-## Use
+## Installation
 
-1. On the watch, enter **COM > PC > REMOTE**.
-2. Face the watch and 3DS infrared ports toward one another, almost touching. Keep both devices steady.
-3. Select **Download Photos (X)**. The upper screen shows connection attempts and transfer progress.
-4. Wait for completion. New photographs are saved automatically as PNG files.
-5. Select **Photo Gallery (L)** to browse, or copy the PNGs to your computer using the SD card or FTPD.
+1. Download `WQVLink3DS.3dsx` from the [latest release](https://github.com/M7DV2/WQVLink3DS/releases/latest).
+2. Copy it to the `/3ds/` directory on your SD card.
+3. Launch WQVLink3DS through the Homebrew Launcher.
 
-| Button | Action |
-| --- | --- |
-| X | Download photos |
-| L | Open gallery |
-| Y | Switch receive window (220 / 700 ms) |
-| R | Advanced settings |
-| Hold B during transfer | Cancel |
-| START on main screen | Exit |
+## Transferring Photographs
 
-In the gallery, use Left/Right to browse and B to return. The on-screen buttons also support touch. In Advanced Settings, X toggles disk logs, Y toggles keeping original WQV records, and B returns.
+1. Select your watch model.
+2. Start receiving on the Nintendo 3DS.
+3. Enter infrared transfer mode on your watch and select PC.
+4. Align the infrared ports of both devices.
+5. Start sending photographs from the watch.
+6. Keep both devices aligned until the transfer is complete.
 
-If connection attempts fail, reposition the infrared ports, keep them close, and try again. If needed, try the longer receive window. Stop if the watch reports a low battery.
+The application displays live transfer progress, the number of received photographs, estimated remaining time and elapsed time.
 
-## Saved files
+<p align="center">
+  <img src="screenshots/transfer-progress.png" width="400" alt="Live transfer progress">
+</p>
 
-- `/3ds/WQVLink3DS/photos/`: PNG photographs.
-- `/3ds/WQVLink3DS/captures/`: optional WQV originals and recovery records.
-- `/3ds/WQVLink3DS/settings.cfg`: saved preferences.
-- `/3ds/WQVLink3DS/runNNN.log`: optional diagnostic logs.
+Photographs are automatically saved with sequential filenames. Duplicate photographs are detected and skipped.
 
-Existing legacy WQV captures are used to create PNG copies on launch. New originals are staged during reception and removed after successful PNG creation if original retention is off. If saving fails, original data may remain for recovery. Toggling settings never bulk-deletes existing files. Logs may contain private photo data; review them before sharing.
+## Photo Gallery
 
-The gallery and duplicate detection support PNGs generated by this app; arbitrary externally re-encoded PNGs are not guaranteed to work. Duplicate detection compares image content, not filenames, and does not shorten the watch's transmission. Back up your photos regularly. The gallery lists up to 2048 images, and session numbering is bounded; back up and archive old files if limits are reached.
+Received photographs can be viewed directly on the Nintendo 3DS using the built-in gallery.
 
-### About the Development
+<p align="center">
+  <img src="screenshots/gallery.png" width="320" alt="Photo gallery">
+</p>
 
-This is an AI-developed homebrew project, directed and tested by MoeMoe using ChatGPT. It was created out of curiosity and a desire to bring new life to the Casio Wrist Camera.
+To copy photographs to your computer, access the following directory on your SD card:
 
-## Credits and references
+    /3ds/WQVLink3DS/photos/
 
-- Marcus Gröber — [WQV-1 protocol documentation](https://www.mgroeber.de/wqvprot.html).
-- [devkitPro / libctru](https://github.com/devkitPro/libctru) — 3DS development libraries and IR APIs.
-- [3dbrew IR service documentation](https://www.3dbrew.org/wiki/IR_Services).
-- [GaryOderNichts / InfraRedChat](https://github.com/GaryOderNichts/InfraRedChat) — raw 3DS infrared communication reference.
-- [AtomBoy / wrist-cam-2026](https://github.com/AtomBoy/wrist-cam-2026) — handshake and decoding reference.
-- [Casio module 2220 manual](https://manualzz.com/doc/3076306/casio-2220-wrist-camera-watch-user-manual).
+WQV-1 photographs are saved as lossless PNG files at their original 120 × 120 resolution with 16 grayscale levels.
 
-Independent homebrew project; not affiliated with Casio or Nintendo. No watch firmware modifications or photo deletion functions are provided.
+No filters, sharpening, smoothing or artificial enhancements are applied.
+
+## Advanced Settings
+
+Optional settings are available for diagnostic logging, retaining original captures and adjusting infrared communication parameters.
+
+<p align="center">
+  <img src="screenshots/advanced-settings.png" width="320" alt="Advanced settings">
+</p>
+
+The default settings are recommended for normal use. Diagnostic logging and original capture retention are disabled by default.
+
+## What's New in v1.2
+
+- Added support for WQV-2, WQV-3 and WQV-10.
+- Dedicated watch model selection menu.
+- Live transfer progress and estimated remaining time.
+- Separate receiving, disconnecting and saving stages.
+- Automatic sequential photo filenames.
+- Improved gallery navigation.
+- Improved storage handling and diagnostic logging.
+- General stability and usability improvements.
+
+## Known Limitations
+
+The watch may occasionally display ERROR after a successful transfer, even when all photographs have been received and saved correctly.
+
+If this happens, check the received photographs before attempting another transfer.
+
+Compatibility with the WQV-2, WQV-3 and WQV-10 remains unverified.
+
+## Feedback
+
+Compatibility reports, bug reports and suggestions are welcome through [GitHub Issues](https://github.com/M7DV2/WQVLink3DS/issues).
+
+Feedback from WQV-2, WQV-3 and WQV-10 owners is particularly appreciated.
+
+## Credits
+
+- Roger Braunstein — WQV Blink and infrared protocol research.
+- devkitPro and libctru developers.
+- The Nintendo 3DS homebrew community.
+
+This project was developed with the assistance of AI, with project direction and hardware testing provided by the maintainer.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+WQVLink3DS is an independent homebrew project and is not affiliated with Casio or Nintendo.
